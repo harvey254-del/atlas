@@ -1,4 +1,4 @@
-# Atlas — Local-First Edition
+# ATLAS
 
 A version of Atlas that runs entirely on your machine — no API keys, no hosted services, no subscription required.
 
