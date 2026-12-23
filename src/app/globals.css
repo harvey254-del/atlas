@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  /* Core */
+  --bg:           #080A0E;
+  --bg-1:         #0D1017;
+  --bg-2:         #111520;
+  --bg-3:         #161B2A;
+
+  /* Borders */
+  --line:         #1E2535;
+  --line-bright:  #2A3450;
+  --line-accent:  #C8F04A;
+
+  /* Text */
+  --text:         #E8EBF2;
+  --text-2:       #8892A4;
+  --text-3:       #4A5568;
+  --text-inv:     #080A0E;
+
+  /* Accent — electric moss, not neon */
+  --acc:          #C8F04A;
+  --acc-dim:      #8AAD2E;
+  --acc-bg:       #1A2208;
+  --acc-bg2:      #232E0C;
+
+  /* Signal colors */
+  --red:          #F04A4A;
+  --amber:        #F0B84A;
+  --blue:         #4A8FF0;
+
+  /* Type */
+  --font-display: 'Syne', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+  --font-body:    'Inter', sans-serif;
+
+  /* Grid */
+  --grid-unit:    8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--bg); color: var(--text); }
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The grid underlayer — subtle coordinate paper */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body > * { position: relative; z-index: 1; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line-bright); }
+::-webkit-scrollbar-thumb:hover { background: var(--acc-dim); }
+
+/* Selection */
+::selection { background: var(--acc); color: var(--text-inv); }
+
+/* Focus */
+:focus-visible { outline: 1px solid var(--acc); outline-offset: 3px; }
+
+/* Utility — mono tag */
+.mono { font-family: var(--font-mono); }
+.display { font-family: var(--font-display); }
+
+/* Blink cursor effect */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor::after {
+  content: '▋';
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--acc);
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* Scan line animation */
+@keyframes scan {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Fade up entrance */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+.fade-up-1 { animation: fadeUp 0.5s 0.1s ease both; }
+.fade-up-2 { animation: fadeUp 0.5s 0.2s ease both; }
+.fade-up-3 { animation: fadeUp 0.5s 0.35s ease both; }
+.fade-up-4 { animation: fadeUp 0.5s 0.5s ease both; }
+
+/* Draw line */
+@keyframes drawLine {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* Counter tick */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Domain tag colors */
+.tag-health        { color: #F07070; background: #200E0E; border-color: #3D1A1A; }
+.tag-climate       { color: #C8F04A; background: #141F05; border-color: #2A3D0A; }
+.tag-water         { color: #4A8FF0; background: #080F20; border-color: #101D3D; }
+.tag-food          { color: #F0B84A; background: #1E1505; border-color: #3D2A0A; }
+.tag-education     { color: #B04AF0; background: #130820; border-color: #270F3D; }
+.tag-energy        { color: #F0D44A; background: #1A1700; border-color: #332D00; }
+.tag-infrastructure{ color: #8892A4; background: #0D1017; border-color: #1E2535; }
+.tag-biodiversity  { color: #4AF0A8; background: #051A10; border-color: #0A3320; }
+.tag-poverty       { color: #F08A4A; background: #1A0D05; border-color: #331A0A; }
+.tag-governance    { color: #4ACAF0; background: #05121A; border-color: #0A2333; }
